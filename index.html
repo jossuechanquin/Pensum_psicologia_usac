@@ -26,12 +26,25 @@
     background:radial-gradient(circle,rgba(214,0,110,.55),transparent 65%)}
   .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;position:relative;z-index:2}
   .brand{display:flex;align-items:center;gap:14px}
-  .brand img{height:46px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.3))}
+  .brand img{height:40px;width:auto;background:#fff;padding:7px 13px;border-radius:12px;box-shadow:0 5px 16px rgba(0,0,0,.28)}
   .brand .bt{font-family:'Poppins';font-weight:700;font-size:14px;line-height:1.15;letter-spacing:.01em}
   .brand .bt small{display:block;font-weight:500;font-size:11px;opacity:.85}
   .navlinks{display:flex;gap:8px;flex-wrap:wrap}
   .navlinks a{font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:20px;background:rgba(255,255,255,.12);transition:.15s}
   .navlinks a:hover{background:var(--magenta)}
+  .navtoggle{display:none;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.4);color:#fff;font-size:20px;line-height:1;width:44px;height:40px;border-radius:11px;cursor:pointer;align-items:center;justify-content:center;transition:.15s}
+  .navtoggle:hover{background:var(--magenta)}
+  @media(max-width:760px){
+    .navtoggle{display:inline-flex}
+    .navlinks{position:absolute;top:calc(100% + 6px);left:0;right:0;flex-direction:column;gap:6px;background:#182457;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px;display:none;box-shadow:0 18px 40px rgba(0,0,0,.4);z-index:40}
+    .nav.open .navlinks{display:flex}
+    .navlinks a{width:100%;background:rgba(255,255,255,.08);padding:13px 15px;border-radius:10px;font-size:14px}
+    .brand .bt{font-size:12px}
+  }
+  @media(max-width:520px){
+    .brand .bt{display:none}
+    .brand img{height:34px;padding:6px 10px}
+  }
 
   .hero{position:relative;z-index:2;padding:34px 0 56px;text-align:center}
   .hero .eyebrow{font-family:'Poppins';font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#ff9ccd}
@@ -128,10 +141,10 @@
         <img src="logo_full.png" alt="USAC · Escuela de Ciencias Psicológicas">
         <div class="bt">Escuela de Ciencias Psicológicas<small>Universidad de San Carlos de Guatemala</small></div>
       </div>
-      <div class="navlinks">
+      <button class="navtoggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navlinks">☰</button>
+      <div class="navlinks" id="navlinks">
         <a href="#licenciatura">Licenciatura</a>
         <a href="#tecnicas">Carreras técnicas</a>
-        <a href="#descargas">Descargar</a>
         <a href="https://psicousac.edu.gt/" target="_blank" rel="noopener">Portal oficial ↗</a>
       </div>
     </div>
@@ -229,16 +242,6 @@
     </div>
   </section>
 
-  <!-- DESCARGAS -->
-  <section id="descargas">
-    <div class="band">
-      <div>
-        <h3>Descarga todas las mallas</h3>
-        <p>Paquete con las 10 carreras (HTML + PDF), disponible en la secci&oacute;n Releases del repositorio.</p>
-      </div>
-      <a class="btn w" href="https://github.com/jossuechanquin/Pensum_psicologia_usac/releases/latest" target="_blank" rel="noopener" data-dl>⬇ Descargar paquete (.zip)</a>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -254,7 +257,6 @@
           <li><a href="#licenciatura">Licenciatura en Psicología</a></li>
           <li><a href="#licenciatura">Especialidades (4)</a></li>
           <li><a href="#tecnicas">Carreras técnicas (5)</a></li>
-          <li><a href="#descargas">Descargar todo</a></li>
         </ul>
       </div>
       <div>
@@ -267,7 +269,7 @@
       </div>
     </div>
     <div class="fcred">
-      <p>Elaborado por <b>Jossue</b> · estudiante de la Escuela de Ciencias Psicológicas, USAC &nbsp;·&nbsp; hecho con <span class="heart">♥</span> para los estudiantes.<br>
+      <p>Elaborado por <b>Jossué Chanquín</b> · estudiante de la Escuela de Ciencias Psicológicas, USAC.<br>
       Datos de pensum: Acta 04-2022 · Licenciatura act. Acta 59-2024. No es un documento oficial de la Escuela. © <span id="yr"></span>.</p>
     </div>
   </div>
@@ -315,6 +317,13 @@ fetch(GEO_URL).then(r=>r.json()).then(d=>{
   document.getElementById('stCtry').textContent = (NAMES&&cc)?NAMES.of(cc):(d.name||cc||'—');
   if(cc) fetch(`${COUNTER_BASE}/hit/${KEY}_pais_${cc}`).catch(()=>{}); // tally por país
 }).catch(()=>{document.getElementById('stCtry').textContent='—';});
+
+/* menú móvil (hamburguesa ☰) */
+(function(){var nav=document.querySelector('.nav'),tog=document.querySelector('.navtoggle');
+  if(!tog||!nav)return;
+  tog.addEventListener('click',function(){var o=nav.classList.toggle('open');tog.setAttribute('aria-expanded',o);});
+  document.querySelectorAll('.navlinks a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');tog.setAttribute('aria-expanded','false');});});
+})();
 </script>
 </body>
 </html>
